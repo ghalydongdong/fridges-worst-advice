@@ -15,17 +15,19 @@ ENTRY = (
 )
 
 
-def write_entry(out_dir: str = "/output") -> str:
-    """Write ENTRY to <out_dir>/entry.txt and return the path written."""
-    os.makedirs(out_dir, exist_ok=True)
-    path = os.path.join(out_dir, "entry.txt")
+def write_entry(path: str, text: str) -> str:
+    """Write text to path (creating parent dirs) and return the path."""
+    parent = os.path.dirname(path)
+    if parent:
+        os.makedirs(parent, exist_ok=True)
     with open(path, "w", encoding="utf-8") as fh:
-        fh.write(ENTRY)
+        fh.write(text)
     return path
 
 
 def main() -> None:
-    write_entry()
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    write_entry(os.path.join(out_dir, "entry.txt"), ENTRY)
 
 
 if __name__ == "__main__":
